@@ -1,0 +1,217 @@
+{
+  "version": "0.3",
+  "kind": "app",
+  "generatedAt": "2026-12-30T22:33:56.284Z",
+  "item": {
+    "title": "Drone Survey Flight Planner",
+    "subtitle": "Fast area coverage estimates for mapping missions"
+  },
+  "map": {
+    "type": "webmap",
+    "path": "./map.json"
+  },
+  "app": {
+    "template": "nova-app",
+    "preset": "analysis",
+    "showHeader": true,
+    "theme": {
+      "mode": "dark",
+      "accent": "default",
+      "design": {
+        "schemaVersion": 1,
+        "id": "survey",
+        "name": "Survey",
+        "source": {
+          "kind": "built-in"
+        },
+        "sourceSha256": "18fa3c84d942834497017325f19766580bbca71f03ddfc98474722bcc1020f1e",
+        "guidance": "# Survey\n\n## Overview\n\nFor apps about terrain and three dimensions: lidar, point clouds, elevation, site surveys, mining, construction progress and 3D scenes. The reader inspects a place precisely. Technical and quiet, with one bright signal for what was found.\n\n## Colors\n\nBlue-black surfaces with pale steel text and one lime in dark mode. Light mode is cool grey paper with a deep moss accent, a blue-black header and lime figures on it. Lime marks the finding and the selection, never a large area.\n\n## Typography\n\nOne sans, with the app title and the figures large and light. Panel and block titles are small capitals. State a measurement with its unit and its datum or method. Content a behavior draws inherits the page's font and size.\n\n## Layout\n\nFavor a floating panel of measurements over the scene, leaving the terrain visible for inspection.\n\n## Elevation & Depth\n\nHairline frames and no shadow in a docked layout. Floating panels are translucent with a blur, so the scene stays present behind them.\n\n## Shapes\n\nSmall corners on panels and blocks; chips stay fully round.\n\n## Components\n\n- **KPI:** measured quantities with units: area, volume, elevation range, point density.\n- **List:** survey areas, flights or features, with the date or the measure as the subtitle; `places` moves the camera between them.\n- **Selector:** chips for a category or a level; `steps` for an ordered sequence such as dates or phases.\n- **Chart:** sorted bars to rank, a donut only for parts of one whole.\n- **Buttons:** one primary action in a panel, labeled with a short verb.\n\n## Map\n\nImagery or a dark gray basemap, and a Web Scene where height matters. Keep overlays thin so the surface reads.\n\n## Do's and Don'ts\n\n- Do let the scene fill the page.\n- Do give each measure its unit and method.\n- Don't fill a panel with lime.\n- Don't cover the terrain with opaque panels.",
+        "tokens": {
+          "light": {
+            "background": "#eef2f3",
+            "surface": "#f9fbfb",
+            "surfaceRaised": "#e1e7e9",
+            "foreground": "#0a1216",
+            "foregroundMuted": "#48555d",
+            "border": "#c5cfd4",
+            "accent": "#456b00",
+            "accentHover": "#3d5e00",
+            "accentActive": "#345100",
+            "accentLabel": "#ffffff",
+            "chrome": "#04090c",
+            "chromeText": "#ebeff2",
+            "chromeAccent": "#bcf053"
+          },
+          "dark": {
+            "background": "#04090c",
+            "surface": "#091015",
+            "surfaceRaised": "#111a1f",
+            "foreground": "#ebeff2",
+            "foregroundMuted": "#89949a",
+            "border": "#2a3439",
+            "accent": "#bcf053",
+            "accentHover": "#c4f268",
+            "accentActive": "#ccf47c",
+            "accentLabel": "#0f1703"
+          },
+          "typography": {
+            "fontFamily": "\"Segoe UI\", \"Helvetica Neue\", Arial, \"Microsoft YaHei\", \"PingFang SC\", sans-serif",
+            "bodySize": 13,
+            "headingSize": 15,
+            "titleSize": 30,
+            "lineHeight": 1.45,
+            "titleWeight": 300,
+            "titleLetterSpacing": -0.035
+          },
+          "spacing": {
+            "gap": 10,
+            "padding": 16
+          },
+          "radius": 4,
+          "overlay": {
+            "opacity": 0.88,
+            "blur": 16
+          },
+          "chart": {
+            "light": [
+              "#456b00",
+              "#8160b5",
+              "#aa5f04",
+              "#3377be",
+              "#b4514e",
+              "#098777",
+              "#aa5182",
+              "#687686"
+            ],
+            "dark": [
+              "#bcf053",
+              "#ada3ff",
+              "#94911b",
+              "#59bbfb",
+              "#ed9c55",
+              "#29d5e4",
+              "#f98e88",
+              "#63c98e"
+            ]
+          },
+          "style": {
+            "titles": "caps",
+            "figures": "display"
+          }
+        }
+      }
+    },
+    "layout": {
+      "left": {
+        "hidden": false,
+        "width": "390px",
+        "title": "Mission planner",
+        "floatingPosition": "top",
+        "collapsed": false,
+        "blocks": [
+          {
+            "type": "customMount",
+            "id": "mission-planner",
+            "title": "Plan a mapping mission"
+          }
+        ]
+      },
+      "right": {
+        "hidden": false,
+        "width": "330px",
+        "title": "Mission results",
+        "floatingPosition": "top",
+        "collapsed": false,
+        "blocks": [
+          {
+            "type": "customMount",
+            "id": "mission-results",
+            "title": "Estimate"
+          }
+        ]
+      }
+    },
+    "layoutMode": "floating",
+    "widgets": [
+      {
+        "id": "planner-home",
+        "type": "home",
+        "slot": "top-left",
+        "config": {}
+      },
+      {
+        "id": "planner-scale",
+        "type": "scaleBar",
+        "slot": "bottom-left",
+        "config": {}
+      },
+      {
+        "id": "planner-layers",
+        "type": "layerList",
+        "slot": "top-right",
+        "config": {}
+      },
+      {
+        "id": "default-legend",
+        "type": "legend",
+        "slot": "bottom-left",
+        "config": {}
+      },
+      {
+        "id": "default-basemap-gallery",
+        "type": "basemapGallery",
+        "slot": "top-right",
+        "config": {}
+      }
+    ],
+    "interactions": [],
+    "behaviors": [
+      {
+        "id": "drone-mission-planner",
+        "label": "Drone mission planner",
+        "bundlePath": "./runtime/behaviors/drone-mission-planner-bbd2a33a84a3c0da.js",
+        "sourceSha256": "bbd2a33a84a3c0daaf6a4a0109f8dabb1ace31b866479753b49195d3cb62d90d",
+        "modulePaths": [
+          "esri/Graphic",
+          "esri/geometry/Polygon",
+          "esri/geometry/Polyline",
+          "esri/geometry/geometryEngine",
+          "esri/geometry/support/webMercatorUtils",
+          "esri/layers/GraphicsLayer",
+          "esri/request",
+          "esri/widgets/Sketch/SketchViewModel"
+        ],
+        "config": {
+          "defaultAltitudeM": 120,
+          "defaultFrontOverlap": 80,
+          "defaultSideOverlap": 70,
+          "defaultSpeedMps": 6
+        },
+        "mounts": [
+          "mission-planner",
+          "mission-results"
+        ],
+        "ownedLayerIds": [],
+        "interactions": [],
+        "installedAt": "2026-12-30T22:47:58.123Z"
+      }
+    ]
+  },
+  "nova": {
+    "basename": "a393f9d2-2439-4c86-ba4a-26b06af5b7ae",
+    "presentationMode": "app",
+    "ownedGraphicsLayerIds": [],
+    "origin": {
+      "portalUrl": "https://publicsafety.maps.arcgis.com",
+      "mapId": "output-945603b4-81ac-4aa3-80ff-47d1b8ba44d9",
+      "mapName": "New Conversation",
+      "viewMode": "2d",
+      "capturedAt": "2026-12-30T22:33:56.282Z"
+    },
+    "sourceSelection": {
+      "mode": "all"
+    },
+    "unsupportedLayers": [],
+    "degradedFeatures": []
+  }
+}

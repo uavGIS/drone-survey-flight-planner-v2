@@ -1,0 +1,18 @@
+{
+  "kind": "arcgis-nova-deployable-app",
+  "version": "0.1",
+  "generatedAt": "2026-12-30T22:33:56.282Z",
+  "title": "Drone Survey Flight Planner",
+  "authMode": "oauth",
+  "entry": "index.html",
+  "sourceAppPath": "outputs/apps/2026-12-30T22-33-56-a393f9d2-2439-4c86-ba4a-26b06af5b7ae/index.html",
+  "files": {
+    "app": "app.json",
+    "map": "map.json",
+    "runtime": "app.js",
+    "auth": "standalone-auth.js"
+  },
+  "portalUrl": "https://publicsafety.maps.arcgis.com",
+  "appId": "cPodCarovxtVu8Wd",
+  "deploymentUrl": "https://uavgis.github.io/drone-survey-flight-planner-v2/"
+}
